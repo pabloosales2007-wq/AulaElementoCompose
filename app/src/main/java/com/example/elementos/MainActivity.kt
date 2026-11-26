@@ -9,13 +9,16 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,9 +29,12 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Payment
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,11 +56,13 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ElementosTheme {
-                Scaffold(modifier =
-                    Modifier.fillMaxSize())
-                    { innerPadding ->
-                        val contexto = LocalContext.current
-                        TelaPrincipal(innerPadding, contexto)
+                Scaffold(
+                    modifier =
+                        Modifier.fillMaxSize()
+                )
+                { innerPadding ->
+                    val contexto = LocalContext.current
+                    TelaPrincipal(innerPadding, contexto)
 
                 }
             }
@@ -63,15 +71,17 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun TelaPrincipal(valorDeEspacamentoInicial: PaddingValues, contexto : Context) {
+fun TelaPrincipal(valorDeEspacamentoInicial: PaddingValues, contexto: Context) {
     val lembrarRolagem = rememberScrollState()
-    Column(modifier = Modifier.padding(
-        valorDeEspacamentoInicial
+    Column(
+        modifier = Modifier
+            .padding(
+                valorDeEspacamentoInicial
 
-    )
-        .padding(horizontal = 16.dp)
-        .fillMaxHeight()
-        .verticalScroll(lembrarRolagem)
+            )
+            .padding(horizontal = 16.dp)
+            .fillMaxHeight()
+            .verticalScroll(lembrarRolagem)
     ) {
         Titulo("Cadastro da Livraria", 32)
         Espaco(32)
@@ -167,19 +177,56 @@ fun TelaPrincipal(valorDeEspacamentoInicial: PaddingValues, contexto : Context) 
             )
             { status = it }
         }
-        Button({ 
+        Button({
             val intensao = Intent(
                 Intent.ACTION_VIEW,
                 Uri.parse("https://www.google.com")
             )
             try {
                 contexto.startActivity(intensao)
-            } catch (e: ActivityNotFoundException){
-                Toast.makeText(contexto,"Nenhum navegador foi encontrado",Toast.LENGTH_LONG).show()
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(contexto, "Nenhum navegador foi encontrado", Toast.LENGTH_LONG)
+                    .show()
             }
 
-        }) {}
+        }) {
+            Text("Abrir navegador")
+        }
+        var aceito by remember { mutableStateOf(false) }
+        var mostrarDialogo by remember { mutableStateOf(false) }
+        Row(modifier = Modifier.clickable {
+            mostrarDialogo = true
+        }, verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(
+                checked = aceito,
+                onCheckedChange = { aceito = it },
 
+                )
+            Text(
+                "Leia as condições para armazenamento do livro e esteja de acordo para estocar",
+                modifier = Modifier.padding(start = 8.dp)
+            )
+        }
+        if (mostrarDialogo)
+        AlertDialog(
+            title = { Text("Termos de armazenamento") },
+            onDismissRequest = { mostrarDialogo = false },
+            text = { Text("Os termos sao os termos") },
+            confirmButton = {
+                TextButton(onClick = {
+                    aceito = true
+                    mostrarDialogo = false}){
+                    Text("Compreendo")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    aceito = false
+                    mostrarDialogo = false}) {
+                    Text("Impossivel armazenar")
+                }
+            }
+        )
     }
 }
 

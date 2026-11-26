@@ -1,28 +1,60 @@
 package com.example.elementos
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Abc
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Numbers
+import androidx.compose.material.icons.filled.Payment
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.elementos.ui.theme.ElementosTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             ElementosTheme {
                 Scaffold(modifier =
                     Modifier.fillMaxSize())
                     { innerPadding ->
-                    ContendoElementos(innerPadding)
+                        val contexto = LocalContext.current
+                        TelaPrincipal(innerPadding, contexto)
 
                 }
             }
@@ -31,17 +63,127 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+fun TelaPrincipal(valorDeEspacamentoInicial: PaddingValues, contexto : Context) {
+    val lembrarRolagem = rememberScrollState()
+    Column(modifier = Modifier.padding(
+        valorDeEspacamentoInicial
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ElementosTheme {
-        Greeting("Android")
+    )
+        .padding(horizontal = 16.dp)
+        .fillMaxHeight()
+        .verticalScroll(lembrarRolagem)
+    ) {
+        Titulo("Cadastro da Livraria", 32)
+        Espaco(32)
+        Titulo("Cadastro de Livros", 20)
+        var titulo by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite o titulo",
+            titulo,
+            valorAMudar = { it -> titulo = it },
+            Icons.Default.Abc
+
+        )
+
+        var autor by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite o nome do autor",
+            autor,
+            valorAMudar = { it -> autor = it },
+            Icons.Default.Person
+
+        )
+
+        var lancamento by remember { mutableStateOf("") }
+        campoData(
+            lancamento,
+            { novaData -> lancamento = novaData },
+            "Selecione uma data"
+        )
+
+        var descricao by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite a descrição",
+            descricao,
+            valorAMudar = { it -> descricao = it },
+            Icons.Default.Description
+
+        )
+
+        var editora by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite a Editora",
+            editora,
+            valorAMudar = { it -> editora = it },
+            ImageVector.vectorResource(R.drawable.editora)
+
+        )
+
+        var quantidade by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite a quantidade de livros",
+            quantidade,
+            valorAMudar = { it -> quantidade = it },
+            Icons.Default.Numbers
+
+        )
+
+        var preco by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite o preço",
+            preco,
+            valorAMudar = { it -> preco = it },
+            Icons.Default.Payment
+
+        )
+
+        var isbn by remember { mutableStateOf("") }
+        CampoTexto(
+            rotulo = "Digite o ISBN",
+            isbn,
+            valorAMudar = { it -> isbn = it },
+            Icons.Default.Info
+
+        )
+
+        var opcaoSelecionada by remember { mutableStateOf("") }
+
+        comboBox(
+            listOf("Biblioteca Lapa", "Biblioteca Osasco", "Biblioteca Morumbi"),
+            opcaoSelecionada,
+            { opcaoSelecionada = it },
+            "Seleciona a biblioteca que vai alocar"
+
+        )
+        var status by remember { mutableStateOf("") }
+        Row(
+            verticalAlignment = Alignment.CenterVertically, modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+        ) {
+            selecaoradioButton(
+                listOf("Disponivel", "Emprestado"),
+                status,
+            )
+            { status = it }
+        }
+        Button({ 
+            val intensao = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://www.google.com")
+            )
+            try {
+                contexto.startActivity(intensao)
+            } catch (e: ActivityNotFoundException){
+                Toast.makeText(contexto,"Nenhum navegador foi encontrado",Toast.LENGTH_LONG).show()
+            }
+
+        }) {}
+
     }
 }
+
+
+
+
+

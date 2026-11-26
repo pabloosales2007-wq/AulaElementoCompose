@@ -45,14 +45,32 @@ import com.example.elementos.ui.theme.semFoco
 import android.icu.util.Calendar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
-
+@Composable
+fun selecaoradioButton (
+    lista : List<String>, // Parametros - 1 - rotulo 2,3 - Mudança 4 - Especifico do Elemento
+    valorAtual : String,
+    novoValor : (String) -> Unit
+) {
+    lista.forEach { item ->
+        RadioButton(
+            selected = valorAtual == item,
+            onClick = {novoValor(item)}
+        )
+        Text(item, modifier = Modifier.padding(end = 16.dp))
+    }
+}
 @Composable
 fun comboBox(
     opcoes : List<String>,
@@ -298,9 +316,16 @@ fun ContendoElementos(valorDeEspacamentoInicial: PaddingValues) {
             "Seleciona a biblioteca que vai alocar"
 
             )
+        var  status by remember { mutableStateOf("") }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())){
+        selecaoradioButton(listOf("Disponivel", "Emprestado"),
+            status,
+            ) { status = it}
 
 
-
+        }
     }
 
 }

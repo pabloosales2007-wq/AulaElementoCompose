@@ -31,7 +31,7 @@ class TelaDeConteudo : ComponentActivity() {
         val texto = """
             Titulo: ${intent.getStringExtra("Titulo")}
             Autor: ${intent.getStringExtra("Autor")}
-            Editora: ${intent.getStringExtra("Editora")}\n
+            Editora: ${intent.getStringExtra("Editora")}
         """.trimIndent()
 
         enableEdgeToEdge()

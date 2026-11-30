@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Elementos</string>
+    <string name="title_activity_tela_de_conteudo">TelaDeConteudo</string>
 </resources>

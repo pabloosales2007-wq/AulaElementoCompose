@@ -46,8 +46,10 @@ class TelaDeConteudo : ComponentActivity() {
 
 @PreviewScreenSizes
 @Composable
-fun ElementosApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
+fun ElementosApp(texto: String) {
+    var currentDestination by rememberSaveable {
+        mutableStateOf(AppDestinations.HOME)
+    }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
@@ -67,8 +69,8 @@ fun ElementosApp() {
         }
     ) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
+            Text(
+                text = texto,
                 modifier = Modifier.padding(innerPadding)
             )
         }

@@ -1,6 +1,6 @@
 package com.example.elementos
 
-import android.content.Intent
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -18,11 +18,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
+
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+
 import com.example.elementos.ui.theme.ElementosTheme
-import com.example.elementos.ui.theme.Titulo
+
 
 class TelaDeConteudo : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +44,7 @@ class TelaDeConteudo : ComponentActivity() {
     }
 }
 
-@PreviewScreenSizes
+
 @Composable
 fun ElementosApp(texto: String) {
     var currentDestination by rememberSaveable {

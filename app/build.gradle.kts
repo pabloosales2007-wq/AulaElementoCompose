@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.tasks.AarMetadataReader.Companion.load
+import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
@@ -10,7 +11,7 @@ plugins {
 val propriedadeLocais = Properties().apply {
     val arquivoLocalDePropriedades = rootProject.file("local.properties")
     if (arquivoLocalDePropriedades.exists())
-        load(arquivoLocalDePropriedades)
+        load(FileInputStream(arquivoLocalDePropriedades))
 }
 android {
     namespace = "com.example.elementos"
@@ -28,6 +29,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String","URL","${propriedadeLocais.getProperty("URL")}")
+        buildConfigField("String","USUARIO","${propriedadeLocais.getProperty("USUARIO")}")
+        buildConfigField("String","SENHA","${propriedadeLocais.getProperty("SENHA")}")
     }
 
     buildTypes {
@@ -44,7 +49,9 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+
     buildToolsVersion = "36.0.0"
 }
 
@@ -61,6 +68,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
+    implementation(libs.mssql.jdbc)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

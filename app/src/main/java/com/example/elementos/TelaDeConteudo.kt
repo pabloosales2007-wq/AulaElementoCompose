@@ -68,18 +68,14 @@ class TelaDeConteudo : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContent {
-            ElementosTheme {
 
-            }
-        }
 
         enableEdgeToEdge()
 
         setContent {
             ElementosTheme {
                 val contexto = LocalContext.current
-                ElementosApp(listaLivrosEstado.value,carregandoEstado.value, contexto)
+                ElementosApp(listaLivrosEstado.value, carregandoEstado.value, contexto)
             }
         }
     }
@@ -157,8 +153,8 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                     }
 
                     LaunchedEffect(Unit) {
-                        val livrosDoBanco = withContext(Dispatchers.Main){
-                           ListaLivros()
+                        val livrosDoBanco = withContext(Dispatchers.Main) {
+                            ListaLivros()
                         }
 
                         listaLivros2 = livrosDoBanco
@@ -166,74 +162,75 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                     }
                     if (carregando2) CircularProgressIndicator(color = Color.Red)
                     else
-                        listaLivros2.forEach { item ->  Card (
+                        listaLivros2.forEach { item ->
+                            Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .size(128.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.Red),
-                    onClick = {}
-                    ) {
-                    Row() {
-                        Image(
-                            imageVector = Icons.Default.Book,
-                            contentDescription = "item.titulo",
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                        )
-                        Column(
-                            Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = "Titulo",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF003366)
-                            )
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                shape = RoundedCornerShape(8.dp),
+                                colors = CardDefaults.cardColors(containerColor = Color.Red),
+                                onClick = {}
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Person,
-                                    contentDescription = null,
-                                    tint = Color.Magenta,
-                                    modifier = Modifier.size(8.dp)
-                                )
-                                Text(
-                                    text = "Autor",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.TempleHindu,
-                                    contentDescription = null,
-                                    tint = Color.Magenta,
-                                    modifier = Modifier.size(8.dp)
-                                )
-                                Text(
-                                    text = "Editora",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
+                                Row() {
+                                    Image(
+                                        imageVector = Icons.Default.Book,
+                                        contentDescription = item.titulo,
+                                        modifier = Modifier
+                                            .size(64.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                    )
+                                    Column(
+                                        Modifier.weight(1f),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = "Titulo",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color(0xFF003366)
+                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Person,
+                                                contentDescription = null,
+                                                tint = Color.Magenta,
+                                                modifier = Modifier.size(8.dp)
+                                            )
+                                            Text(
+                                                text = "Autor",
+                                                style = MaterialTheme.typography.bodySmall,
+                                            )
+                                        }
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.TempleHindu,
+                                                contentDescription = null,
+                                                tint = Color.Magenta,
+                                                modifier = Modifier.size(8.dp)
+                                            )
+                                            Text(
+                                                text = "Editora",
+                                                style = MaterialTheme.typography.bodySmall,
+                                            )
+
+                                        }
+
+                                    }
+
+
+                                }
+
 
                             }
 
                         }
-
-
-                    }
-
-
                 }
-
-                }
-            }
             }
         }
     }

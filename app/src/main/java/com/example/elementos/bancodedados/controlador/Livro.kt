@@ -26,17 +26,19 @@ suspend fun ListaLivros(): List<Livro> = withContext(Dispatchers.IO){
                             val livro = Livro(
                                 resultados.getString("uid"),
                                 resultados.getString("titulo"),
-                                resultados.getString("genero"),
                                 resultados.getString("autor"),
-                                resultados.getInt("isbn"),
+                                resultados.getString("editora"),
+                                resultados.getInt("ISBN"),
                                 resultados.getInt("quantidade"),
-                                resultados.getString("dataPublicacao") ?: null,
-                                resultados.getString("dataCadastro") ?: null,
-                                resultados.getString("imagem") ?: null
+                                resultados.getString("dataPublicacao"),
+                                resultados.getString("dataCadastro"),
+                                resultados.getString("imagem")
                             )
                             listaLivro.add(livro)
-                        }catch (e: Exception){
-                            Log.e("ERRO DE LINHA", "ERRO AO LER A LINHA DO LIVRO")
+                        }catch (e: Exception) {
+                            Log.e("ERRO BANCO", "Erro ao buscar livros", e)
+                            throw e
+
                         }
 
                 }

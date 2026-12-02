@@ -15,7 +15,9 @@ object conexaocomobancodedado {
     private const val SENHA = BuildConfig.SENHA
     suspend fun conectar(): Connection? = withContext(Dispatchers.IO){
         try {
-            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver")
+            Class.forName("com.microsoft" +
+                    ".sqlserver.jdbc" +
+                    ".SQLServerDriver")
             DriverManager.getConnection(CAMINHO,USUARIO,SENHA)
         }catch (e: Exception){
             Log.e("Erro no banco", e.message,e)

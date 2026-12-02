@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.TempleHindu
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -34,6 +35,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,10 +53,13 @@ import androidx.compose.ui.text.font.FontWeight
 
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
+import com.example.elementos.bancodedados.controlador.ListaLivros
 import com.example.elementos.bancodedados.modelos.Livro
 
 import com.example.elementos.ui.theme.ElementosTheme
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 
 class TelaDeConteudo : ComponentActivity() {
@@ -141,77 +146,94 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                         .fillMaxHeight()
                         .verticalScroll(rememberScrollState())
                 ) {
-                    val  rotina = rememberCoroutineScope()
 
 
-                    for (i in 1..100) Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .size(128.dp),
-                        shape = RoundedCornerShape(8.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.Red),
-                        onClick = {}
-                    ) {
-                        Row() {
-                            Image(
-                                imageVector = Icons.Default.Book,
-                                contentDescription = "titulo",
+                    var listaLivros2 by remember {
+                        mutableStateOf<List<Livro>>(emptyList())
+                    }
+
+                    var carregando2 by remember {
+                        mutableStateOf(true)
+                    }
+
+                    LaunchedEffect(Unit) {
+                        val livrosDoBanco = withContext(Dispatchers.Main){
+                           ListaLivros()
+                        }
+
+                        listaLivros2 = livrosDoBanco
+                        carregando2 = false
+                    }
+                    if (carregando2) CircularProgressIndicator(color = Color.Red)
+                    else
+                        listaLivros2.forEach { item ->  Card (
                                 modifier = Modifier
-                                    .size(64.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .fillMaxWidth()
+                                    .size(128.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.Red),
+                    onClick = {}
+                    ) {
+                    Row() {
+                        Image(
+                            imageVector = Icons.Default.Book,
+                            contentDescription = "item.titulo",
+                            modifier = Modifier
+                                .size(64.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                        )
+                        Column(
+                            Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "Titulo",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF003366)
                             )
-                            Column(
-                                Modifier.weight(1f),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(
-                                    text = "Titulo",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF003366)
+                                Icon(
+                                    imageVector = Icons.Default.Person,
+                                    contentDescription = null,
+                                    tint = Color.Magenta,
+                                    modifier = Modifier.size(8.dp)
                                 )
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Person,
-                                        contentDescription = null,
-                                        tint = Color.Magenta,
-                                        modifier = Modifier.size(8.dp)
-                                    )
-                                    Text(
-                                        text = "Autor",
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                }
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.TempleHindu,
-                                        contentDescription = null,
-                                        tint = Color.Magenta,
-                                        modifier = Modifier.size(8.dp)
-                                    )
-                                    Text(
-                                        text = "Editora",
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-
-                                }
+                                Text(
+                                    text = "Autor",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.TempleHindu,
+                                    contentDescription = null,
+                                    tint = Color.Magenta,
+                                    modifier = Modifier.size(8.dp)
+                                )
+                                Text(
+                                    text = "Editora",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
 
                             }
-
 
                         }
 
 
                     }
 
+
                 }
 
+                }
+            }
             }
         }
     }

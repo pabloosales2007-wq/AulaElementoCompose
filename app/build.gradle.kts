@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+
+val propriedadeLocais = Properties().apply {
+
+}
 android {
     namespace = "com.example.elementos"
     compileSdk {

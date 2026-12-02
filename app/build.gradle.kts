@@ -1,3 +1,6 @@
+import com.android.build.gradle.internal.tasks.AarMetadataReader.Companion.load
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -5,7 +8,9 @@ plugins {
 
 
 val propriedadeLocais = Properties().apply {
-
+    val arquivoLocalDePropriedades = rootProject.file("local.properties")
+    if (arquivoLocalDePropriedades.exists())
+        load(arquivoLocalDePropriedades)
 }
 android {
     namespace = "com.example.elementos"

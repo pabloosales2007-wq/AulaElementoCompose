@@ -30,8 +30,8 @@ suspend fun ListaLivros(): List<Livro> = withContext(Dispatchers.IO){
                                 resultados.getString("autor"),
                                 resultados.getInt("isbn"),
                                 resultados.getInt("quantidade"),
-                                resultados.getString(dataPublicacao) ?: null,
-                                resultados.getString(dataCadastro) ?: null,
+                                resultados.getString("dataPublicacao") ?: null,
+                                resultados.getString("dataCadastro") ?: null,
                                 resultados.getString("imagem") ?: null
                             )
                             listaLivro.add(livro)

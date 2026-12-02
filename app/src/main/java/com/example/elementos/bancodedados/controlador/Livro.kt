@@ -43,6 +43,8 @@ suspend fun ListaLivros(): List<Livro> = withContext(Dispatchers.IO){
 
             }
         }
+    }catch (e: Exception) {
+        Log.e("Erro de conexao", "Aconteceu um erro de conexão com essa mensagem:\n${e.message}")
     }
     return@withContext listaLivro //retornamos com os elementos
 

@@ -1,6 +1,7 @@
 package com.example.elementos
 
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -36,23 +37,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 
 import androidx.compose.ui.text.font.FontWeight
 
 
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
+import com.example.elementos.bancodedados.modelos.Livro
 
 import com.example.elementos.ui.theme.ElementosTheme
+import kotlinx.coroutines.CoroutineScope
 
 
 class TelaDeConteudo : ComponentActivity() {
+    private var listaLivrosEstado = mutableStateOf<List<Livro>>(emptyList())
+    private var carregandoEstado = mutableStateOf(true)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -66,15 +73,16 @@ class TelaDeConteudo : ComponentActivity() {
 
         setContent {
             ElementosTheme {
-                ElementosApp()
+                val contexto = LocalContext.current
+                ElementosApp(listaLivrosEstado.value,carregandoEstado.value, contexto)
             }
         }
     }
 }
 
-@PreviewScreenSizes
+
 @Composable
-fun ElementosApp() {
+fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context) {
     var quemEstaSelecionado by remember { mutableStateOf(0) }
     Scaffold(bottomBar = {
         Column() {
@@ -133,6 +141,9 @@ fun ElementosApp() {
                         .fillMaxHeight()
                         .verticalScroll(rememberScrollState())
                 ) {
+                    val  rotina = rememberCoroutineScope()
+
+
                     for (i in 1..100) Card(
                         modifier = Modifier
                             .fillMaxWidth()

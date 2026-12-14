@@ -5,6 +5,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.devtools.ksp")
 }
 
 
@@ -72,6 +73,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
     implementation("com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11")
+    implementation(libs.androidx.room3.common)
+    implementation(libs.androidx.room3.compiler)
+    implementation(libs.androidx.room3.runtime)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

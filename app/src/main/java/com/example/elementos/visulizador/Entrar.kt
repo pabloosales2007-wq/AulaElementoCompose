@@ -1,6 +1,9 @@
 package com.example.elementos
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -25,11 +28,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.elementos.bancodedados.controlador.acessarPerfil
 import com.example.elementos.ui.theme.ElementosTheme
+import kotlinx.coroutines.launch
 
 class Entrar : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -73,11 +80,29 @@ class Entrar : ComponentActivity() {
                             mutableStateOf(false)
                         }
 
+                        var escopo = rememberCoroutineScope()
+                        val contexto = LocalContext.current
                         Spacer(Modifier.size(8.dp))
                         Button(
                             enabled = !carregando,
                             modifier = Modifier.fillMaxWidth(),
-                            onClick = {}) {
+                            onClick = {
+                                escopo.launch {
+                                    carregando = true
+                                    val funcionario = acessarPerfil(usuario,senha.text
+                                        .toString())
+                                    if (funcionario == null) Toast.makeText(contexto, "Nome de Usuario ou Senha incorretos",
+                                        Toast.LENGTH_LONG).show()
+
+                                    else {
+                                        val intensao = Intent(contexto, null)
+                                        intensao.putExtra("id", funcionario.id)
+                                        contexto.startActivity(intensao)
+                                        (contexto as? Activity)?.finish()
+                                    }
+                                    carregando = false
+                                }
+                            }) {
                             Text("Entrar")
                         }
 

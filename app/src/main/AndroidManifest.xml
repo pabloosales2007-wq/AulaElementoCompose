@@ -25,9 +25,9 @@
             android:theme="@style/Theme.Elementos"
             android:windowSoftInputMode="adjustResize" /> <!-- Tela principal/secundaria -->
         <activity
-            android:name=".TelaDeConteudo"
+            android:name=".Entrar"
             android:exported="true"
-            android:label="@string/title_activity_tela_de_conteudo"
+            android:label="Entrar"
             android:theme="@style/Theme.Elementos"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -40,18 +40,7 @@
             android:name=".VisualizarLivro"
             android:exported="false"
             android:theme="@style/Theme.Elementos" />
-        <activity
-            android:name=".visulizador.MainActivity"
-            android:exported="false"
-            android:label="@string/title_activity_main"
-            android:theme="@style/Theme.Elementos"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".visulizador.Entrar"
-            android:exported="false"
-            android:label="@string/title_activity_entrar"
-            android:theme="@style/Theme.Elementos"
-            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

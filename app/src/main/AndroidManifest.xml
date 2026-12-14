@@ -4,8 +4,8 @@
 
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-feature
 
+    <uses-feature
         android:name="android.hardware.camera"
         android:required="true" />
 
@@ -23,22 +23,35 @@
             android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.Elementos"
-            android:windowSoftInputMode="adjustResize">
-        </activity> <!-- Tela principal/secundaria -->
+            android:windowSoftInputMode="adjustResize" /> <!-- Tela principal/secundaria -->
         <activity
             android:name=".TelaDeConteudo"
             android:exported="true"
             android:label="@string/title_activity_tela_de_conteudo"
             android:theme="@style/Theme.Elementos"
             android:windowSoftInputMode="adjustResize">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
+        <activity
+            android:name=".VisualizarLivro"
+            android:exported="false"
+            android:theme="@style/Theme.Elementos" />
+        <activity
+            android:name=".visulizador.MainActivity"
+            android:exported="false"
+            android:label="@string/title_activity_main"
+            android:theme="@style/Theme.Elementos"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".visulizador.Entrar"
+            android:exported="false"
+            android:label="@string/title_activity_entrar"
+            android:theme="@style/Theme.Elementos"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -1,11 +1,10 @@
 package com.example.elementos
 
-
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,45 +32,30 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-
 import androidx.compose.ui.text.font.FontWeight
-
-
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import com.example.elementos.bancodedados.controlador.ListaLivros
 import com.example.elementos.bancodedados.modelos.Livro
-
 import com.example.elementos.ui.theme.ElementosTheme
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
 
 class TelaDeConteudo : ComponentActivity() {
     private var listaLivrosEstado = mutableStateOf<List<Livro>>(emptyList())
     private var carregandoEstado = mutableStateOf(true)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-
-
-        enableEdgeToEdge()
-
         setContent {
             ElementosTheme {
                 val contexto = LocalContext.current
@@ -81,14 +65,14 @@ class TelaDeConteudo : ComponentActivity() {
     }
 }
 
-
 @Composable
-fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context) {
+fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, contexto: Context) {
     var quemEstaSelecionado by remember { mutableStateOf(0) }
     Scaffold(bottomBar = {
         Column() {
-            NavigationBar(modifier = Modifier.fillMaxWidth())
-            {
+            NavigationBar(
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 NavigationBarItem(
                     selected = quemEstaSelecionado == 0,
                     onClick = { quemEstaSelecionado = 0 },
@@ -102,8 +86,7 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                     label = {
                         Text(
                             text = "Livros",
-                            fontWeight = if (quemEstaSelecionado == 0) FontWeight.Bold else
-                                FontWeight.Normal
+                            fontWeight = if (quemEstaSelecionado == 0) FontWeight.Bold else FontWeight.Normal
                         )
                     }
                 )
@@ -113,28 +96,23 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Folder,
-                            contentDescription =
-                                "Pedidos",
+                            contentDescription = "Pedidos",
                             modifier = Modifier.size(32.dp)
                         )
                     },
                     label = {
                         Text(
                             text = "Pedidos",
-                            fontWeight = if (quemEstaSelecionado == 1) FontWeight.Bold else
-                                FontWeight.Normal
+                            fontWeight = if (quemEstaSelecionado == 1) FontWeight.Bold else FontWeight.Normal
                         )
                     }
                 )
             }
         }
-
     }) { it ->
-        Box(
-            modifier = Modifier
-                .padding(it)
-                .fillMaxSize()
-        ) {
+        Box(modifier = Modifier
+            .padding(it)
+            .fillMaxSize()) {
             when (quemEstaSelecionado) {
                 0 -> Column(
                     Modifier
@@ -142,21 +120,12 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                         .fillMaxHeight()
                         .verticalScroll(rememberScrollState())
                 ) {
-
-
-                    var listaLivros2 by remember {
-                        mutableStateOf<List<Livro>>(emptyList())
-                    }
-
-                    var carregando2 by remember {
-                        mutableStateOf(true)
-                    }
-
+                    var listaLivros2 by remember { mutableStateOf<List<Livro>>(emptyList()) }
+                    var carregando2 by remember { mutableStateOf(true) }
                     LaunchedEffect(Unit) {
-                        val livrosDoBanco = withContext(Dispatchers.Main) {
+                        var livrosDoBanco = withContext(Dispatchers.Main) {
                             ListaLivros()
                         }
-
                         listaLivros2 = livrosDoBanco
                         carregando2 = false
                     }
@@ -164,12 +133,13 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                     else
                         listaLivros2.forEach { item ->
                             Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .size(128.dp),
+                                modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(8.dp),
-                                colors = CardDefaults.cardColors(containerColor = Color.Red),
-                                onClick = {}
+                                colors = CardDefaults.cardColors(containerColor = Color.White),
+                                onClick = { val intent =
+                                    Intent(contexto, VisualizarLivro::class.java)
+                                    intent.putExtra("uid", item.uid)
+                                    contexto.startActivity(intent) }
                             ) {
                                 Row() {
                                     Image(
@@ -184,7 +154,7 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                                         verticalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         Text(
-                                            text = "Titulo",
+                                            text = item.titulo,
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = Color(0xFF003366)
@@ -201,7 +171,7 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                                             )
                                             Text(
                                                 text = "Autor",
-                                                style = MaterialTheme.typography.bodySmall,
+                                                style = MaterialTheme.typography.bodySmall
                                             )
                                         }
                                         Row(
@@ -216,28 +186,20 @@ fun ElementosApp(listaLivros: List<Livro>, carregando: Boolean, context: Context
                                             )
                                             Text(
                                                 text = "Editora",
-                                                style = MaterialTheme.typography.bodySmall,
+                                                style = MaterialTheme.typography.bodySmall
                                             )
-
                                         }
-
                                     }
-
-
                                 }
-
-
                             }
-
                         }
+                }
+
+                1 -> Box(Modifier.fillMaxSize()) {
+                    Text("Pedidos")
                 }
             }
         }
+
     }
 }
-
-
-
-
-
-

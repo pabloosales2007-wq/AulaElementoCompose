@@ -2,9 +2,12 @@ package com.example.elementos.bancodedados.ROOM.conexao
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
+import java.nio.ByteBuffer
 import java.security.KeyStore
+import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
 
 object Criptografia {
         private const val ARMAZENAR_CHAVES = "AndroidKeyStore"
@@ -33,5 +36,30 @@ object Criptografia {
             .build()
         geradorChave.init(especificacoes)
         return geradorChave.generateKey()
+    }
+
+    fun encriptografar(texto : String): ByteArray{
+        val cifra = Cipher.getInstance(TRANSFORMACAO)
+        cifra.init(Cipher.ENCRYPT_MODE, obterOuCriarChave())
+        val vetor = cifra.iv
+        val textoCifrado = cifra.doFinal(texto.toByteArray(Charsets.UTF_8))
+        return ByteBuffer.allocate(vetor.size + textoCifrado.size)
+            .put(vetor)
+            .put(textoCifrado)
+            .array()
+    }
+    fun descriptografar (textoCifrado : ByteArray) : String {
+        require(textoCifrado.size > GCM_VETOR_TAMANHO) {"ENTRADA DO TEXTO INVALIDA."}
+        val buffer = ByteBuffer.wrap(textoCifrado)
+        val vetor = ByteArray(GCM_VETOR_TAMANHO).apply { buffer.get(this) }
+        val cifraDoTexto = ByteArray(buffer.remaining()).apply { buffer.get(this) }
+
+        val cifra = Cipher.getInstance(TRANSFORMACAO)
+        val  especificacao = GCMParameterSpec(GCM_TAG_TAMANHO, vetor)
+
+        cifra.init(Cipher.DECRYPT_MODE, obterOuCriarChave(), especificacao)
+
+        val descriptografarEmBytes = cifra.doFinal(cifraDoTexto)
+        return String(descriptografarEmBytes, Charsets.UTF_8)
     }
 }

@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.elementos.bancodedados.ROOM.controlador.salvarCredencial
 import com.example.elementos.bancodedados.controlador.acessarPerfil
 import com.example.elementos.ui.theme.ElementosTheme
 import kotlinx.coroutines.launch
@@ -95,6 +96,13 @@ class Entrar : ComponentActivity() {
                                         Toast.LENGTH_LONG).show()
 
                                     else {
+                                        if(salvar) {
+                                            salvarCredencial(
+                                                dao = dao,
+                                                nomeUsuario = usuario,
+                                                senhaPura = senha.text.toString()
+                                            )
+                                        }
                                         val intensao = Intent(contexto, null)
                                         intensao.putExtra("id", funcionario.id)
                                         contexto.startActivity(intensao)

@@ -18,12 +18,15 @@
         android:roundIcon="@drawable/ic_favorite"
         android:supportsRtl="true"
         android:theme="@style/Theme.Elementos">
+
+        <!-- Tela principal/secundaria -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.Elementos"
-            android:windowSoftInputMode="adjustResize" /> <!-- Tela principal/secundaria -->
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Entrar"
             android:exported="true"
@@ -36,11 +39,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".TelaDeConteudo"
+            android:exported="false"
+            android:theme="@style/Theme.Elementos" />
+
         <activity
             android:name=".VisualizarLivro"
             android:exported="false"
             android:theme="@style/Theme.Elementos" />
 
+        <activity
+            android:name=".visulizador.EditarLivro"
+            android:exported="false"
+            android:theme="@style/Theme.Elementos" />
+
+        <activity
+            android:name=".TelaMorta"
+            android:exported="false"
+            android:label="@string/title_activity_tela_morta"
+            android:theme="@style/Theme.Elementos"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

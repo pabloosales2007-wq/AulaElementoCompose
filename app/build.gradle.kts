@@ -74,7 +74,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation("com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11")
     implementation(libs.androidx.room3.common)
-    implementation(libs.androidx.room3.compiler)
+    ksp(libs.androidx.room3.compiler)
     implementation(libs.androidx.room3.runtime)
     implementation(libs.material)
     testImplementation(libs.junit)

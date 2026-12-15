@@ -18,7 +18,7 @@ object Criptografia {
 
     private fun obterOuCriarChave() : SecretKey{
         val chaveArmazenada = KeyStore.getInstance(ARMAZENAR_CHAVES).apply {
-            load { null }
+            load (null)
         }
         val entradaExistente = chaveArmazenada.getEntry(APELIDO_DA_CHAVE, null) as?
                 KeyStore.SecretKeyEntry

@@ -4,13 +4,17 @@ import android.content.Context
 import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
+import com.example.elementos.bancodedados.ROOM.modelos.Credencial
+import com.example.elementos.bancodedados.ROOM.modelos.CredencialDao
 
-@Database(entities = [Credential::class],
+@Database(entities = [Credencial::class],
     version = 1,
     exportSchema = false
     )
 
 abstract class BancoDeDados : RoomDatabase(){
+    abstract fun credencialDao(): CredencialDao
+
     companion object{
         @Volatile
         private var INSTANCIA: BancoDeDados? = null
